@@ -1,0 +1,1866 @@
+<!DOCTYPE html>
+<html lang="vi" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Thanh Duy Farm - Chất Lượng Làm Nên Mọi Sản Phẩm</title>
+  <meta name="description" content="Thanh Duy Farm - Cà Phê, Hạt điều, Nông sản tuyển chọn và Rau củ quả tươi sạch từ nông trại Thanh Duy Farm." />
+
+  <!-- Fonts: Inter & Playfair Display -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            serif: ['Playfair Display', 'Georgia', 'serif'],
+          },
+          colors: {
+            brandCoffee: '#4B1D16',
+            brandRed: '#E11D18',
+            brandOlive: '#6E6328',
+            brandOrange: '#F5A623',
+            brandGreen: '#689F38',
+            brandGreenDark: '#4E7A27',
+            brandCream: '#FDF8F5',
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    /* Tùy chỉnh thanh cuộn và hiệu ứng mượt */
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    .drawer-transition { transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1); }
+    .chevron-rotate { transition: transform 0.25s ease; }
+    .chevron-rotate.is-open { transform: rotate(180deg); }
+  </style>
+</head>
+<body class="font-sans bg-white text-gray-800 antialiased overflow-x-hidden">
+
+  <!-- ==================== 1. HEADER CỐ ĐỊNH & THANH TÌM KIẾM ==================== -->
+  <header class="sticky top-0 z-40 bg-white shadow-sm">
+    <!-- Hàng trên: Menu 3 gạch | Logo THANH • DUY + Slogan | Giỏ hàng -->
+    <div class="max-w-7xl mx-auto px-3 sm:px-6 h-16 sm:h-20 flex items-center justify-between gap-2">
+      <!-- Nút mở ngăn kéo Menu -->
+      <button
+        id="openDrawerBtn"
+        type="button"
+        aria-label="Mở menu danh mục"
+        class="p-2.5 -ml-1 rounded-xl text-gray-700 hover:bg-gray-100 active:scale-95 transition flex items-center justify-center"
+      >
+        <svg class="w-6 h-6 sm:w-7 sm:h-7 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+        </svg>
+      </button>
+
+      <!-- Logo THANH • DUY Slab-Serif Varsity Stencil + Slogan -->
+      <a href="#top" data-go-home class="flex flex-col items-center justify-center min-w-0 py-1 px-1 focus:outline-none">
+        <!-- Ưu tiên ảnh images/logo.png nếu có, tự động fallback về SVG Stencil chuẩn -->
+        <img
+          src="images/logo.png"
+          alt="Thanh Duy Farm Logo"
+          onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');"
+          class="h-10 sm:h-12 w-auto object-contain"
+        />
+        <div class="hidden flex flex-col items-center">
+          <svg viewBox="0 0 360 54" class="h-7 sm:h-9 w-auto max-w-[220px] sm:max-w-[280px]" role="img" aria-label="THANH DUY">
+            <defs>
+              <linearGradient id="tdLogoGradHeader" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" stop-color="#4B1D16" />
+                <stop offset="55%" stop-color="#9E1B16" />
+                <stop offset="100%" stop-color="#E11D18" />
+              </linearGradient>
+            </defs>
+            <g fill="url(#tdLogoGradHeader)">
+              <!-- T -->
+              <path d="M4 6H34V14H24V42H29V48H9V42H14V14H4V6Z" />
+              <rect x="13" y="6" width="1.8" height="42" fill="#FFFFFF" />
+              <!-- H -->
+              <path d="M39 6H54V12H50V23H63V12H59V6H74V12H70V42H74V48H59V42H63V30H50V42H54V48H39V42H43V12H39V6Z" />
+              <rect x="49.5" y="21" width="1.8" height="11" fill="#FFFFFF" />
+              <rect x="61.7" y="21" width="1.8" height="11" fill="#FFFFFF" />
+              <!-- A -->
+              <path d="M90 6H104L116 42H120V48H103V42H106L104 35H89L87 42H90V48H76V42H80L90 6ZM96.5 15L91.5 29H101.5L96.5 15Z" />
+              <rect x="95.6" y="6" width="1.8" height="42" fill="#FFFFFF" />
+              <!-- N -->
+              <path d="M123 6H138L150 31V12H146V6H161V12H157V48H144L132 22V42H136V48H123V42H127V12H123V6Z" />
+              <rect x="133.2" y="16" width="1.8" height="32" fill="#FFFFFF" />
+              <rect x="148.2" y="6" width="1.8" height="32" fill="#FFFFFF" />
+              <!-- H -->
+              <path d="M165 6H180V12H176V23H189V12H185V6H200V12H196V42H200V48H185V42H189V30H176V42H180V48H165V42H169V12H165V6Z" />
+              <rect x="175.5" y="21" width="1.8" height="11" fill="#FFFFFF" />
+              <rect x="187.7" y="21" width="1.8" height="11" fill="#FFFFFF" />
+              <!-- Hạt cà phê nghiêng 35 độ ở giữa -->
+              <g transform="translate(215 27) rotate(35)">
+                <ellipse cx="0" cy="0" rx="8.5" ry="12" fill="url(#tdLogoGradHeader)" />
+                <path d="M0 -11 C-3 -4, 3 4, 0 11" fill="none" stroke="#FFFFFF" stroke-width="2.1" stroke-linecap="round" />
+              </g>
+              <!-- D -->
+              <path d="M232 6H254C266 6 272 14 272 27C272 40 266 48 254 48H232V42H236V12H232V6ZM245 13V41H253C259 41 262 36 262 27C262 18 259 13 253 13H245Z" />
+              <rect x="244.5" y="6" width="2" height="42" fill="#FFFFFF" />
+              <!-- U -->
+              <path d="M276 6H291V12H287V34C287 39 290 41 294.5 41C299 41 302 39 302 34V12H298V6H313V12H309V34C309 44 303 49 294.5 49C286 49 280 44 280 34V12H276V6Z" />
+              <rect x="293.6" y="38" width="2" height="11" fill="#FFFFFF" />
+              <!-- Y -->
+              <path d="M316 6H332V12H328L335.5 24L343 12H339V6H355V12H351L340 29V42H344V48H327V42H331V29L320 12H316V6Z" />
+              <rect x="334.6" y="23" width="1.8" height="25" fill="#FFFFFF" />
+            </g>
+          </svg>
+          <span class="text-[10px] sm:text-xs font-semibold tracking-tight text-brandOlive text-center leading-tight mt-0.5 truncate max-w-[230px] sm:max-w-none">
+            Chất Lượng làm nên mọi sản phẩm
+          </span>
+        </div>
+      </a>
+
+      <!-- Nút Giỏ hàng -->
+      <button
+        id="openCartBtn"
+        type="button"
+        aria-label="Mở giỏ hàng"
+        class="relative p-2.5 -mr-1 rounded-xl text-gray-700 hover:bg-gray-100 active:scale-95 transition flex items-center justify-center"
+      >
+        <svg class="w-6 h-6 sm:w-7 sm:h-7 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z" />
+        </svg>
+        <span
+          id="cartBadge"
+          class="absolute top-1 right-1 min-w-[20px] h-5 px-1 rounded-full bg-brandRed text-white text-[11px] font-bold flex items-center justify-center shadow-sm"
+        >
+          0
+        </span>
+      </button>
+    </div>
+
+    <!-- Thanh tìm kiếm nền vàng cam (#F5A623) -->
+    <div class="bg-[#F5A623] px-3 sm:px-6 py-2.5">
+      <div class="max-w-3xl mx-auto flex items-center bg-white rounded-full p-1 pl-4 shadow-sm">
+        <input
+          id="searchInput"
+          type="text"
+          placeholder="Tìm kiếm cà phê, hạt điều, nông sản, rau củ..."
+          class="w-full bg-transparent text-sm text-gray-700 placeholder-gray-400 focus:outline-none pr-2"
+        />
+        <button
+          id="clearSearchBtn"
+          type="button"
+          aria-label="Xóa tìm kiếm"
+          class="hidden p-1.5 text-gray-400 hover:text-gray-600 transition"
+        >
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+        <button
+          id="searchSubmitBtn"
+          type="button"
+          aria-label="Tìm kiếm"
+          class="w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-[#689F38] hover:bg-brandGreenDark text-white flex items-center justify-center flex-shrink-0 active:scale-95 transition shadow-sm"
+        >
+          <svg class="w-4 h-4 sm:w-5 sm:h-5 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35m0 0A7.5 7.5 0 1010.5 18a7.5 7.5 0 006.15-3.35z" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== 2. NỘI DUNG CHÍNH ==================== -->
+  <main id="top">
+    <!-- ========== VIEW 1: TRANG CHỦ MẶC ĐỊNH (#home-view) ========== -->
+    <div id="home-view">
+      <!-- HERO BANNER SLIDER (3 SLIDES) -->
+      <section class="relative w-full overflow-hidden bg-brandCoffee">
+        <div id="heroSlides" class="flex transition-transform duration-700 ease-out">
+
+          <!-- Slide 1: Hành trình 10 năm -->
+          <div class="w-full flex-shrink-0 relative min-h-[340px] sm:min-h-[420px] md:min-h-[470px] flex items-center bg-gradient-to-br from-[#3A140F] via-[#5E2219] to-[#8C2D19]">
+            <img
+              src="images/banner-10-nam.jpg"
+              alt="Thanh Duy Farm - Hành trình 10 năm"
+              onerror="this.style.display='none';"
+              class="absolute inset-0 w-full h-full object-cover"
+            />
+            <div class="absolute inset-0 bg-gradient-to-r from-[#2D100B]/90 via-[#4B1D16]/75 to-black/35"></div>
+            <div class="relative z-10 max-w-7xl mx-auto px-5 sm:px-8 py-8 w-full">
+              <span class="inline-block px-3 py-1 rounded-full bg-brandOrange/25 border border-brandOrange/70 text-amber-200 text-[11px] sm:text-xs font-bold tracking-wider uppercase mb-2.5">
+                Hành Trình 10 Năm (2016 – 2026)
+              </span>
+              <h1 class="font-serif text-2xl sm:text-4xl md:text-5xl font-bold text-white leading-tight max-w-2xl">
+                Thanh Duy Farm — <span class="text-brandOrange">Tinh Hoa</span> Cà Phê &amp; Nông Sản Sạch
+              </h1>
+              <p class="mt-2 text-xs sm:text-base text-amber-100 font-semibold italic">
+                “Chất Lượng làm nên mọi sản phẩm”
+              </p>
+              <p class="mt-2 text-xs sm:text-sm text-gray-200 max-w-xl leading-relaxed">
+                Tuyển chọn kỹ lưỡng từ nhiều vùng đất đặc trưng cùng nguồn rau củ quả tươi sạch từ nông trại Thanh Duy Farm.
+              </p>
+              <div class="mt-5 flex flex-wrap gap-3">
+                <button
+                  type="button"
+                  data-quick-cat="ca-phe"
+                  class="px-5 py-2.5 rounded-full bg-brandRed hover:bg-red-700 text-white font-bold text-xs sm:text-sm shadow-lg active:scale-95 transition"
+                >
+                  Xem Cà Phê
+                </button>
+                <button
+                  type="button"
+                  data-open-history
+                  class="px-5 py-2.5 rounded-full bg-brandOrange hover:bg-amber-500 text-brandCoffee font-bold text-xs sm:text-sm shadow-lg active:scale-95 transition"
+                >
+                  Lịch sử 10 năm
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Slide 2: Hạt điều & Nông sản tuyển chọn -->
+          <div class="w-full flex-shrink-0 relative min-h-[340px] sm:min-h-[420px] md:min-h-[470px] flex items-center bg-gradient-to-br from-[#4E3410] via-[#7B4B16] to-[#B5721C]">
+            <img
+              src="images/banner-2.jpg"
+              alt="Hạt điều rang muối & Nông sản tuyển chọn Thanh Duy Farm"
+              onerror="this.style.display='none';"
+              class="absolute inset-0 w-full h-full object-cover"
+            />
+            <div class="absolute inset-0 bg-gradient-to-r from-[#2D1A08]/90 via-[#4E2F10]/70 to-black/30"></div>
+            <div class="relative z-10 max-w-7xl mx-auto px-5 sm:px-8 py-8 w-full">
+              <span class="inline-block px-3 py-1 rounded-full bg-white/15 border border-white/40 text-amber-200 text-[11px] sm:text-xs font-bold tracking-wider uppercase mb-2.5">
+                Hạt Điều &amp; Nông Sản Vùng Miền
+              </span>
+              <h2 class="font-serif text-2xl sm:text-4xl md:text-5xl font-bold text-white leading-tight max-w-2xl">
+                Hạt Điều Rang Muối <span class="text-brandOrange">Giòn Bùi Nguyên Vị</span>
+              </h2>
+              <p class="mt-2.5 text-xs sm:text-sm text-gray-200 max-w-xl leading-relaxed">
+                Chọn lọc từng hạt điều chắc mẩy, rang mộc giữ trọn vị béo ngậy tự nhiên, đóng gói chỉn chu cho sức khỏe mỗi ngày.
+              </p>
+              <div class="mt-5 flex flex-wrap gap-3">
+                <button
+                  type="button"
+                  data-quick-cat="hat-dieu"
+                  class="px-5 py-2.5 rounded-full bg-brandOrange hover:bg-amber-500 text-brandCoffee font-bold text-xs sm:text-sm shadow-lg active:scale-95 transition"
+                >
+                  Xem Hạt điều
+                </button>
+                <button
+                  type="button"
+                  data-quick-cat="nong-san"
+                  class="px-5 py-2.5 rounded-full bg-white/15 hover:bg-white/25 text-white border border-white/40 font-semibold text-xs sm:text-sm transition"
+                >
+                  Xem Nông sản
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Slide 3: Rau củ quả từ Farm -->
+          <div class="w-full flex-shrink-0 relative min-h-[340px] sm:min-h-[420px] md:min-h-[470px] flex items-center bg-gradient-to-br from-[#1F4012] via-[#3B6E22] to-[#689F38]">
+            <img
+              src="images/banner-3.jpg"
+              alt="Rau củ quả tươi sạch từ nông trại Thanh Duy Farm"
+              onerror="this.style.display='none';"
+              class="absolute inset-0 w-full h-full object-cover"
+            />
+            <div class="absolute inset-0 bg-gradient-to-r from-[#162D0C]/90 via-[#2B5218]/70 to-black/30"></div>
+            <div class="relative z-10 max-w-7xl mx-auto px-5 sm:px-8 py-8 w-full">
+              <span class="inline-block px-3 py-1 rounded-full bg-white/15 border border-white/40 text-lime-200 text-[11px] sm:text-xs font-bold tracking-wider uppercase mb-2.5">
+                Tươi Sạch Mỗi Ngày
+              </span>
+              <h2 class="font-serif text-2xl sm:text-4xl md:text-5xl font-bold text-white leading-tight max-w-2xl">
+                Rau Củ Quả Tươi Ngon <span class="text-lime-300">Từ Nông Trại</span>
+              </h2>
+              <p class="mt-2.5 text-xs sm:text-sm text-gray-100 max-w-xl leading-relaxed">
+                Thu hoạch theo mùa từ nông trại Thanh Duy Farm, giữ trọn độ giòn ngọt và nguồn dinh dưỡng tự nhiên cho bữa cơm gia đình.
+              </p>
+              <div class="mt-5">
+                <button
+                  type="button"
+                  data-quick-cat="rau-cu-qua"
+                  class="px-5 py-2.5 rounded-full bg-[#689F38] hover:bg-brandGreenDark text-white font-bold text-xs sm:text-sm shadow-lg active:scale-95 transition border border-white/30"
+                >
+                  Xem Rau củ quả từ Farm →
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Nút điều hướng Slide -->
+        <button
+          id="prevSlideBtn"
+          type="button"
+          aria-label="Slide trước"
+          class="absolute left-2 sm:left-4 top-1/2 -translate-y-1/2 z-20 w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-black/35 hover:bg-black/60 text-white flex items-center justify-center transition"
+        >
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
+          </svg>
+        </button>
+        <button
+          id="nextSlideBtn"
+          type="button"
+          aria-label="Slide tiếp theo"
+          class="absolute right-2 sm:right-4 top-1/2 -translate-y-1/2 z-20 w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-black/35 hover:bg-black/60 text-white flex items-center justify-center transition"
+        >
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+          </svg>
+        </button>
+
+        <!-- Chấm tròn chỉ báo Slide -->
+        <div id="heroDots" class="absolute bottom-3.5 left-1/2 -translate-x-1/2 z-20 flex items-center gap-2">
+          <button type="button" data-slide-dot="0" aria-label="Slide 1" class="w-6 h-2 rounded-full bg-brandOrange transition-all"></button>
+          <button type="button" data-slide-dot="1" aria-label="Slide 2" class="w-2 h-2 rounded-full bg-white/60 transition-all"></button>
+          <button type="button" data-slide-dot="2" aria-label="Slide 3" class="w-2 h-2 rounded-full bg-white/60 transition-all"></button>
+        </div>
+      </section>
+
+      <!-- GIỚI THIỆU: WE ARE THANH DUY FARM -->
+      <section id="about" class="py-10 sm:py-14 bg-white scroll-mt-32">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 text-center">
+          <span class="text-xs font-extrabold uppercase tracking-widest text-[#689F38]">We are</span>
+          <h2 class="mt-1 text-2xl sm:text-4xl font-extrabold text-brandCoffee">
+            We are <span class="text-brandRed">Thanh Duy Farm</span>
+          </h2>
+          <p class="mt-1.5 text-xs sm:text-sm font-semibold text-brandOlive italic">
+            “Chất Lượng làm nên mọi sản phẩm”
+          </p>
+          <div class="w-20 h-1 bg-gradient-to-r from-brandCoffee via-brandRed to-brandOrange rounded-full mx-auto my-4"></div>
+          <p class="text-sm sm:text-base text-gray-600 leading-relaxed">
+            <strong>Thanh Duy Farm</strong> tự hào mang đến những sản phẩm <strong>Cà Phê, Hạt điều, Nông sản</strong> được tuyển chọn kỹ lưỡng từ nhiều vùng đất đặc trưng trên cả nước, kết hợp cùng nguồn <strong>Rau củ quả tươi sạch</strong> từ nông trại Thanh Duy Farm. Mỗi sản phẩm đều được chăm chút từ khâu chọn nguyên liệu đến chế biến chuẩn sạch, giữ trọn hương vị nguyên bản và giá trị bền vững cho sức khỏe cộng đồng.
+          </p>
+
+          <div class="mt-6 flex justify-center">
+            <button
+              type="button"
+              data-open-history
+              class="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-brandCoffee hover:bg-brandRed text-white text-xs sm:text-sm font-bold shadow-md active:scale-95 transition"
+            >
+              <span>Xem lịch sử hình thành 10 năm →</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- KHU VỰC SẢN PHẨM (5 NÚT LỌC NHANH + 12 SẢN PHẨM) -->
+      <section id="products" class="py-10 bg-brandCream/60 border-y border-amber-100/70 scroll-mt-32">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6">
+          <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-6">
+            <div>
+              <span class="text-xs font-extrabold uppercase tracking-widest text-[#689F38]">Sản phẩm tuyển chọn</span>
+              <h2 class="text-2xl sm:text-3xl font-extrabold text-brandCoffee mt-0.5">
+                Danh Mục Sản Phẩm
+              </h2>
+            </div>
+            <p id="activeFilterLabel" class="text-xs sm:text-sm font-medium text-gray-500">
+              Hiển thị tất cả 12 sản phẩm
+            </p>
+          </div>
+
+          <!-- 5 Nút lọc nhanh -->
+          <div id="filterPills" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-3 mb-5">
+            <button type="button" data-filter="all" class="filter-pill px-4 py-2 rounded-full text-xs sm:text-sm font-bold whitespace-nowrap transition bg-brandCoffee text-white shadow-sm">
+              Tất cả
+            </button>
+            <button type="button" data-filter="ca-phe" class="filter-pill px-4 py-2 rounded-full text-xs sm:text-sm font-bold whitespace-nowrap transition bg-white text-gray-700 border border-gray-200 hover:border-brandCoffee">
+              Cà Phê
+            </button>
+            <button type="button" data-filter="hat-dieu" class="filter-pill px-4 py-2 rounded-full text-xs sm:text-sm font-bold whitespace-nowrap transition bg-white text-gray-700 border border-gray-200 hover:border-brandCoffee">
+              Hạt điều
+            </button>
+            <button type="button" data-filter="nong-san" class="filter-pill px-4 py-2 rounded-full text-xs sm:text-sm font-bold whitespace-nowrap transition bg-white text-gray-700 border border-gray-200 hover:border-brandCoffee">
+              Nông sản
+            </button>
+            <button type="button" data-filter="rau-cu-qua" class="filter-pill px-4 py-2 rounded-full text-xs sm:text-sm font-bold whitespace-nowrap transition bg-white text-gray-700 border border-gray-200 hover:border-brandCoffee">
+              Rau củ quả từ Farm
+            </button>
+          </div>
+
+          <!-- Lưới sản phẩm -->
+          <div id="productGrid" class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3.5 sm:gap-5">
+            <!-- Render tự động bằng JS -->
+          </div>
+
+          <!-- Trạng thái không có kết quả -->
+          <div id="emptyState" class="hidden py-12 text-center">
+            <p class="text-gray-500 text-sm sm:text-base">Không tìm thấy sản phẩm phù hợp với từ khóa của bạn.</p>
+            <button
+              id="resetFilterBtn"
+              type="button"
+              class="mt-3 px-5 py-2 rounded-full bg-brandCoffee text-white text-xs sm:text-sm font-bold hover:bg-brandRed transition"
+            >
+              Xem lại tất cả sản phẩm
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- TIN TỨC & SỰ KIỆN -->
+      <section id="news" class="py-12 bg-white scroll-mt-32">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6">
+          <div class="mb-7">
+            <span class="text-xs font-extrabold uppercase tracking-widest text-[#689F38]">Latest from The News - Event</span>
+            <h2 class="text-2xl sm:text-3xl font-extrabold text-brandOrange mt-0.5">
+              Tin tức &amp; Sự kiện
+            </h2>
+            <p class="text-sm text-gray-500 mt-1">
+              Câu chuyện tuyển chọn nông sản, rang mộc cà phê và hoạt động nổi bật của Thanh Duy Farm
+            </p>
+          </div>
+
+          <div id="newsGrid" class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <!-- Render tự động bằng JS -->
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- ========== VIEW 2: TRANG LỊCH SỬ HÌNH THÀNH (#history-view - MẶC ĐỊNH ẨN) ========== -->
+    <section id="history-view" class="hidden bg-gradient-to-b from-brandCream via-amber-50/40 to-white py-8 sm:py-12">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6">
+        <!-- Nút Quay lại Trang chủ phía trên -->
+        <div class="mb-6 flex items-center justify-between gap-3">
+          <button
+            type="button"
+            data-go-home
+            class="inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-white hover:bg-amber-50 text-brandCoffee border border-amber-200 text-xs sm:text-sm font-bold shadow-sm active:scale-95 transition"
+          >
+            <span>← Quay lại Trang chủ</span>
+          </button>
+          <span class="text-xs font-bold text-brandOlive hidden sm:inline">
+            Thanh Duy Farm • 2016 – 2026
+          </span>
+        </div>
+
+        <!-- Tiêu đề trang -->
+        <div class="text-center max-w-3xl mx-auto">
+          <span class="inline-block px-3.5 py-1 rounded-full bg-brandRed/10 border border-brandRed/25 text-brandRed text-xs font-extrabold uppercase tracking-wider">
+            Lịch Sử Hình Thành Thanh Duy Farm
+          </span>
+          <h1 class="mt-3 font-serif text-2xl sm:text-4xl font-extrabold text-brandCoffee leading-tight">
+            HÀNH TRÌNH 10 NĂM THANH DUY FARM <span class="text-brandRed">(2016 – 2026)</span>
+          </h1>
+          <p class="mt-2 text-sm sm:text-base italic font-medium text-brandOlive">
+            Từ khát vọng giữ trọn vị cà phê nguyên bản đến hệ sinh thái nông sản &amp; nghỉ dưỡng
+          </p>
+          <div class="w-28 h-1 rounded-full bg-gradient-to-r from-brandCoffee via-brandRed to-brandOrange mx-auto mt-4"></div>
+        </div>
+
+        <!-- Timeline 4 cột mốc -->
+        <div class="mt-10 relative">
+          <div class="absolute left-5 sm:left-7 top-3 bottom-3 w-0.5 bg-gradient-to-b from-brandCoffee via-brandRed to-[#689F38]"></div>
+
+          <div class="space-y-6">
+            <!-- 2016 -->
+            <article class="relative pl-14 sm:pl-20">
+              <div class="absolute left-0 top-1 w-10 h-10 sm:w-14 sm:h-14 rounded-2xl bg-brandCoffee text-white font-extrabold text-xs sm:text-base flex items-center justify-center shadow-md ring-4 ring-white">
+                2016
+              </div>
+              <div class="bg-white rounded-2xl p-5 sm:p-6 border border-amber-100 shadow-sm">
+                <h2 class="text-base sm:text-lg font-extrabold text-brandCoffee">
+                  2016 – Khởi đầu từ một trăn trở và bước lùi đầu tiên
+                </h2>
+                <p class="mt-2.5 text-sm sm:text-[15px] text-gray-600 leading-relaxed">
+                  Hành trình của Thanh Duy bắt đầu từ những năm tháng ngồi trên ghế nhà trường tại miền sông nước Tây Nam Bộ, sau câu hỏi đầy trăn trở của một vị khách nước ngoài: <em>“Vì sao Việt Nam xuất khẩu cà phê đứng thứ hai thế giới, nhưng người Việt lại đang uống cà phê pha tạp chất?”</em>. Mang theo khát vọng thay đổi thói quen thưởng thức cà phê sạch, năm <strong>2016</strong>, quán cà phê rang xay nguyên chất mang tên <strong>Thanh Duy Vĩnh Long</strong> ra đời tại Vĩnh Long và Phan Thiết. Tuy nhiên, khi thị trường thời điểm đó vẫn quen với gu cà phê truyền thống pha trộn, mô hình non trẻ gặp nhiều khó khăn và buộc phải tạm khép lại chỉ sau một năm hoạt động.
+                </p>
+              </div>
+            </article>
+
+            <!-- 2017 -->
+            <article class="relative pl-14 sm:pl-20">
+              <div class="absolute left-0 top-1 w-10 h-10 sm:w-14 sm:h-14 rounded-2xl bg-brandRed text-white font-extrabold text-xs sm:text-base flex items-center justify-center shadow-md ring-4 ring-white">
+                2017
+              </div>
+              <div class="bg-white rounded-2xl p-5 sm:p-6 border border-red-100 shadow-sm">
+                <h2 class="text-base sm:text-lg font-extrabold text-brandCoffee">
+                  2017 – Sự trở lại kiên định từ gốc rễ nguồn nguyên liệu
+                </h2>
+                <p class="mt-2.5 text-sm sm:text-[15px] text-gray-600 leading-relaxed">
+                  Thất bại đầu đời không làm tắt đi ngọn lửa đam mê. Ngay năm <strong>2017</strong>, với niềm tin, ý chí bền bỉ và sự ngông cuồng đầy nhiệt huyết của tuổi trẻ, chúng tôi quyết định quay lại thị trường với tên gọi <strong>Thanh Duy Coffee</strong>. Lần trở lại này, Thanh Duy Coffee chọn hướng đi bài bản từ gốc rễ: <strong>tập trung vào trồng trọt và kiểm soát chặt chẽ đầu vào nguồn nguyên liệu</strong>, phát triển song song cà phê nhân sống và cà phê rang xay nguyên chất để làm chủ chất lượng ngay từ khâu đầu tiên.
+                </p>
+              </div>
+            </article>
+
+            <!-- 2018 -->
+            <article class="relative pl-14 sm:pl-20">
+              <div class="absolute left-0 top-1 w-10 h-10 sm:w-14 sm:h-14 rounded-2xl bg-brandOrange text-white font-extrabold text-xs sm:text-base flex items-center justify-center shadow-md ring-4 ring-white">
+                2018
+              </div>
+              <div class="bg-white rounded-2xl p-5 sm:p-6 border border-orange-100 shadow-sm">
+                <h2 class="text-base sm:text-lg font-extrabold text-brandCoffee">
+                  2018 – Mở rộng quy mô sang ngành Hạt điều
+                </h2>
+                <p class="mt-2.5 text-sm sm:text-[15px] text-gray-600 leading-relaxed">
+                  Trên nền tảng nguồn nguyên liệu vững chắc, năm <strong>2018</strong>, thương hiệu tiếp tục mở rộng sang lĩnh vực <strong>Hạt điều Thanh Duy</strong>, chuyên cung cấp hạt điều nhân trắng và hạt điều rang muối chất lượng cao, từng bước khẳng định uy tín trên thị trường nông sản sạch.
+                </p>
+              </div>
+            </article>
+
+            <!-- 2026 -->
+            <article class="relative pl-14 sm:pl-20">
+              <div class="absolute left-0 top-1 w-10 h-10 sm:w-14 sm:h-14 rounded-2xl bg-[#689F38] text-white font-extrabold text-xs sm:text-base flex items-center justify-center shadow-md ring-4 ring-white">
+                2026
+              </div>
+              <div class="bg-white rounded-2xl p-5 sm:p-6 border border-green-200 shadow-sm">
+                <h2 class="text-base sm:text-lg font-extrabold text-brandCoffee">
+                  2026 – Thanh Duy Farm: Hệ sinh thái đa ngành vững vàng
+                </h2>
+                <p class="mt-2.5 text-sm sm:text-[15px] text-gray-600 leading-relaxed">
+                  Tròn một thập kỷ bền bỉ đi lên từ gian khó (2016 – 2026), <strong>Thanh Duy Farm</strong> chính thức ra đời, đánh dấu bước chuyển mình mạnh mẽ sang mô hình kinh doanh đa ngành nghề: <strong>Cà phê – Hạt điều – Rau củ quả – Dịch vụ nghỉ dưỡng</strong>. Từ những ngày đầu chật vật tìm chỗ đứng đến hôm nay, kim chỉ nam của chúng tôi vẫn chưa từng thay đổi: đặt sức khỏe cộng đồng lên hàng đầu và giữ trọn lời cam kết <strong class="text-brandRed">“Chất Lượng làm nên mọi sản phẩm”</strong>.
+                </p>
+              </div>
+            </article>
+          </div>
+        </div>
+
+        <!-- 3 Thẻ Giá trị cốt lõi -->
+        <div class="mt-10">
+          <div class="text-center mb-5">
+            <span class="text-xs font-extrabold uppercase tracking-widest text-[#689F38]">Kim chỉ nam phát triển</span>
+            <h2 class="text-xl sm:text-2xl font-extrabold text-brandCoffee mt-0.5">Giá Trị Cốt Lõi</h2>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-5">
+            <div class="p-5 rounded-2xl bg-white border border-amber-200/80 shadow-sm">
+              <div class="w-10 h-10 rounded-xl bg-brandCoffee/10 text-brandCoffee flex items-center justify-center text-lg font-extrabold mb-3">🌱</div>
+              <h3 class="text-base font-extrabold text-brandCoffee">1. Làm chủ từ gốc rễ</h3>
+              <p class="mt-2 text-xs sm:text-sm text-gray-600 leading-relaxed">
+                Chú trọng trồng trọt, tuyển chọn và kiểm soát nghiêm ngặt đầu vào nguồn nguyên liệu, nói không với tạp chất.
+              </p>
+            </div>
+            <div class="p-5 rounded-2xl bg-white border border-red-200/80 shadow-sm">
+              <div class="w-10 h-10 rounded-xl bg-brandRed/10 text-brandRed flex items-center justify-center text-lg font-extrabold mb-3">🔥</div>
+              <h3 class="text-base font-extrabold text-brandCoffee">2. Bền bỉ &amp; Không ngừng tiến bước</h3>
+              <p class="mt-2 text-xs sm:text-sm text-gray-600 leading-relaxed">
+                Biến vấp ngã đầu đời thành động lực, liên tục học hỏi để nâng tầm nông sản và trải nghiệm nghỉ dưỡng.
+              </p>
+            </div>
+            <div class="p-5 rounded-2xl bg-white border border-green-200/80 shadow-sm">
+              <div class="w-10 h-10 rounded-xl bg-[#689F38]/15 text-brandGreenDark flex items-center justify-center text-lg font-extrabold mb-3">🤝</div>
+              <h3 class="text-base font-extrabold text-brandCoffee">3. Tận tâm &amp; Trách nhiệm</h3>
+              <p class="mt-2 text-xs sm:text-sm text-gray-600 leading-relaxed">
+                Đồng hành minh bạch cùng đối tác, đặt sức khỏe cộng đồng và chất lượng thật lên hàng đầu.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Nút Quay lại Trang chủ phía dưới -->
+        <div class="mt-10 pt-6 border-t border-amber-200/70 flex flex-wrap items-center justify-center gap-3">
+          <button
+            type="button"
+            data-go-home
+            class="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-brandCoffee hover:bg-brandRed text-white text-xs sm:text-sm font-bold shadow-md active:scale-95 transition"
+          >
+            <span>← Quay lại Trang chủ</span>
+          </button>
+          <button
+            type="button"
+            data-go-home="#products"
+            class="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[#689F38] hover:bg-brandGreenDark text-white text-xs sm:text-sm font-bold shadow-md active:scale-95 transition"
+          >
+            <span>Khám phá Sản phẩm →</span>
+          </button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== 3. FOOTER 3 CỘT TINH GỌN ==================== -->
+  <footer id="footer" class="bg-[#2C120E] text-gray-200 py-10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 grid grid-cols-1 md:grid-cols-3 gap-8">
+      <!-- Cột 1: CHỈ hiển thị Logo THANH • DUY -->
+      <div class="flex flex-col items-start justify-center">
+        <a href="#top" data-go-home class="inline-block bg-white px-4 py-3 rounded-2xl shadow-md">
+          <img
+            src="images/logo.png"
+            alt="Thanh Duy Farm"
+            onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');"
+            class="h-10 w-auto object-contain"
+          />
+          <div class="hidden flex flex-col items-center">
+            <svg viewBox="0 0 360 54" class="h-8 w-auto" role="img" aria-label="THANH DUY">
+              <defs>
+                <linearGradient id="tdLogoGradFooter" x1="0%" y1="0%" x2="100%" y2="0%">
+                  <stop offset="0%" stop-color="#4B1D16" />
+                  <stop offset="55%" stop-color="#9E1B16" />
+                  <stop offset="100%" stop-color="#E11D18" />
+                </linearGradient>
+              </defs>
+              <g fill="url(#tdLogoGradFooter)">
+                <path d="M4 6H34V14H24V42H29V48H9V42H14V14H4V6Z" />
+                <rect x="13" y="6" width="1.8" height="42" fill="#FFFFFF" />
+                <path d="M39 6H54V12H50V23H63V12H59V6H74V12H70V42H74V48H59V42H63V30H50V42H54V48H39V42H43V12H39V6Z" />
+                <rect x="49.5" y="21" width="1.8" height="11" fill="#FFFFFF" />
+                <rect x="61.7" y="21" width="1.8" height="11" fill="#FFFFFF" />
+                <path d="M90 6H104L116 42H120V48H103V42H106L104 35H89L87 42H90V48H76V42H80L90 6ZM96.5 15L91.5 29H101.5L96.5 15Z" />
+                <rect x="95.6" y="6" width="1.8" height="42" fill="#FFFFFF" />
+                <path d="M123 6H138L150 31V12H146V6H161V12H157V48H144L132 22V42H136V48H123V42H127V12H123V6Z" />
+                <rect x="133.2" y="16" width="1.8" height="32" fill="#FFFFFF" />
+                <rect x="148.2" y="6" width="1.8" height="32" fill="#FFFFFF" />
+                <path d="M165 6H180V12H176V23H189V12H185V6H200V12H196V42H200V48H185V42H189V30H176V42H180V48H165V42H169V12H165V6Z" />
+                <rect x="175.5" y="21" width="1.8" height="11" fill="#FFFFFF" />
+                <rect x="187.7" y="21" width="1.8" height="11" fill="#FFFFFF" />
+                <g transform="translate(215 27) rotate(35)">
+                  <ellipse cx="0" cy="0" rx="8.5" ry="12" fill="url(#tdLogoGradFooter)" />
+                  <path d="M0 -11 C-3 -4, 3 4, 0 11" fill="none" stroke="#FFFFFF" stroke-width="2.1" stroke-linecap="round" />
+                </g>
+                <path d="M232 6H254C266 6 272 14 272 27C272 40 266 48 254 48H232V42H236V12H232V6ZM245 13V41H253C259 41 262 36 262 27C262 18 259 13 253 13H245Z" />
+                <rect x="244.5" y="6" width="2" height="42" fill="#FFFFFF" />
+                <path d="M276 6H291V12H287V34C287 39 290 41 294.5 41C299 41 302 39 302 34V12H298V6H313V12H309V34C309 44 303 49 294.5 49C286 49 280 44 280 34V12H276V6Z" />
+                <rect x="293.6" y="38" width="2" height="11" fill="#FFFFFF" />
+                <path d="M316 6H332V12H328L335.5 24L343 12H339V6H355V12H351L340 29V42H344V48H327V42H331V29L320 12H316V6Z" />
+                <rect x="334.6" y="23" width="1.8" height="25" fill="#FFFFFF" />
+              </g>
+            </svg>
+          </div>
+        </a>
+      </div>
+
+      <!-- Cột 2: Liên kết nhanh (Không liệt kê danh mục sản phẩm) -->
+      <div>
+        <h3 class="text-sm font-bold uppercase tracking-wider text-brandOrange mb-3">Liên kết nhanh</h3>
+        <ul class="space-y-2 text-sm">
+          <li><a href="#top" data-go-home class="hover:text-brandOrange transition">Trang chủ</a></li>
+          <li><a href="#about" data-go-home="#about" class="hover:text-brandOrange transition">Giới thiệu</a></li>
+          <li><a href="#lich-su-hinh-thanh" data-open-history class="hover:text-brandOrange transition">Lịch sử hình thành</a></li>
+          <li><a href="#products" data-go-home="#products" class="hover:text-brandOrange transition">Sản phẩm</a></li>
+          <li><a href="#news" data-go-home="#news" class="hover:text-brandOrange transition">Tin tức &amp; Sự kiện</a></li>
+        </ul>
+      </div>
+
+      <!-- Cột 3: Thông tin liên hệ -->
+      <div>
+        <h3 class="text-sm font-bold uppercase tracking-wider text-brandOrange mb-3">Thông tin liên hệ</h3>
+        <ul class="space-y-2.5 text-sm text-gray-300">
+          <li class="flex items-start gap-2.5">
+            <span class="text-brandOrange mt-0.5">📍</span>
+            <span><strong>Nông trại Thanh Duy Farm:</strong> Tiểu Khu 144A - Thôn 1 - Lạc Dương, Lâm Đồng</span>
+          </li>
+          <li class="flex items-center gap-2.5">
+            <span class="text-brandOrange">📞</span>
+            <span><strong>Số điện thoại:</strong> 0362 073 272</span>
+          </li>
+          <li class="flex items-center gap-2.5">
+            <span class="text-brandOrange">✉️</span>
+            <span><strong>Email:</strong> <a href="mailto:farmthanhduy@gmail.com" class="hover:text-brandOrange underline">farmthanhduy@gmail.com</a></span>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== 4. NGĂN KÉO MENU & BACKDROP (CON TRỰC TIẾP CỦA BODY) ==================== -->
+  <div
+    id="drawer-backdrop"
+    style="z-index: 9990;"
+    class="fixed inset-0 bg-black/50 backdrop-blur-[1px] hidden transition-opacity"
+  ></div>
+
+  <aside
+    id="nav-drawer"
+    style="z-index: 9999;"
+    class="fixed top-0 left-0 bottom-0 w-[84vw] max-w-[330px] bg-white shadow-2xl -translate-x-full drawer-transition flex flex-col"
+  >
+    <!-- 2 Tab: DANH MỤC & MENU -->
+    <div class="grid grid-cols-2 border-b border-gray-200 bg-gray-50 flex-shrink-0">
+      <button
+        id="tabCatBtn"
+        type="button"
+        class="py-4 text-xs sm:text-sm font-extrabold tracking-wide text-brandCoffee bg-white border-b-2 border-[#689F38] transition"
+      >
+        DANH MỤC
+      </button>
+      <button
+        id="tabMenuBtn"
+        type="button"
+        class="py-4 text-xs sm:text-sm font-bold tracking-wide text-gray-500 hover:text-gray-800 border-b-2 border-transparent transition"
+      >
+        MENU
+      </button>
+    </div>
+
+    <!-- Nội dung cuộn bên trong ngăn kéo -->
+    <div class="flex-1 overflow-y-auto">
+      <!-- TAB 1: DANH MỤC XỔ DỌC -->
+      <div id="tabCatContent" class="divide-y divide-gray-100">
+        <!-- 1. Cà Phê -->
+        <div>
+          <button
+            type="button"
+            data-cat-toggle="ca-phe"
+            class="w-full px-5 py-4 flex items-center justify-between text-left hover:bg-gray-50 transition"
+          >
+            <span class="text-[15px] font-bold text-gray-800 pointer-events-none">☕ Cà Phê</span>
+            <svg data-chevron="ca-phe" class="w-4 h-4 text-gray-500 chevron-rotate pointer-events-none" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+            </svg>
+          </button>
+          <div id="sub-ca-phe" style="display: none;" class="bg-brandCream/70 border-t border-gray-100">
+            <button type="button" data-sub-cat="ca-phe" data-sub-label="Cà phê Robusta 100%" class="w-full text-left px-8 py-3 text-sm text-gray-700 hover:text-brandRed hover:bg-white/70 transition">• Cà phê Robusta 100%</button>
+            <button type="button" data-sub-cat="ca-phe" data-sub-label="Cà phê rang xay đặc biệt" class="w-full text-left px-8 py-3 text-sm text-gray-700 hover:text-brandRed hover:bg-white/70 transition">• Cà phê rang xay đặc biệt</button>
+            <button type="button" data-sub-cat="ca-phe" data-sub-label="Cà phê túi đỏ 500g" class="w-full text-left px-8 py-3 text-sm text-gray-700 hover:text-brandRed hover:bg-white/70 transition">• Cà phê túi đỏ 500g</button>
+            <button type="button" data-sub-cat="ca-phe" data-sub-label="Cà phê nhân sống" class="w-full text-left px-8 py-3 text-sm text-gray-700 hover:text-brandRed hover:bg-white/70 transition">• Cà phê nhân sống</button>
+          </div>
+        </div>
+
+        <!-- 2. Hạt điều -->
+        <div>
+          <button
+            type="button"
+            data-cat-toggle="hat-dieu"
+            class="w-full px-5 py-4 flex items-center justify-between text-left hover:bg-gray-50 transition"
+          >
+            <span class="text-[15px] font-bold text-gray-800 pointer-events-none">🥜 Hạt điều</span>
+            <svg data-chevron="hat-dieu" class="w-4 h-4 text-gray-500 chevron-rotate pointer-events-none" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+            </svg>
+          </button>
+          <div id="sub-hat-dieu" style="display: none;" class="bg-brandCream/70 border-t border-gray-100">
+            <button type="button" data-sub-cat="hat-dieu" data-sub-label="Hạt điều rang muối vỏ lụa" class="w-full text-left px-8 py-3 text-sm text-gray-700 hover:text-brandRed hover:bg-white/70 transition">• Hạt điều rang muối vỏ lụa</button>
+            <button type="button" data-sub-cat="hat-dieu" data-sub-label="Hạt điều nhân trắng rang muối" class="w-full text-left px-8 py-3 text-sm text-gray-700 hover:text-brandRed hover:bg-white/70 transition">• Hạt điều nhân trắng rang muối</button>
+            <button type="button" data-sub-cat="hat-dieu" data-sub-label="Hạt điều rang tỏi ớt" class="w-full text-left px-8 py-3 text-sm text-gray-700 hover:text-brandRed hover:bg-white/70 transition">• Hạt điều rang tỏi ớt</button>
+          </div>
+        </div>
+
+        <!-- 3. Nông sản -->
+        <div>
+          <button
+            type="button"
+            data-cat-toggle="nong-san"
+            class="w-full px-5 py-4 flex items-center justify-between text-left hover:bg-gray-50 transition"
+          >
+            <span class="text-[15px] font-bold text-gray-800 pointer-events-none">🌾 Nông sản</span>
+            <svg data-chevron="nong-san" class="w-4 h-4 text-gray-500 chevron-rotate pointer-events-none" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+            </svg>
+          </button>
+          <div id="sub-nong-san" style="display: none;" class="bg-brandCream/70 border-t border-gray-100">
+            <button type="button" data-sub-cat="nong-san" data-sub-label="Nông sản tuyển chọn theo mùa" class="w-full text-left px-8 py-3 text-sm text-gray-700 hover:text-brandRed hover:bg-white/70 transition">• Nông sản tuyển chọn theo mùa</button>
+            <button type="button" data-sub-cat="nong-san" data-sub-label="Tiêu đen nguyên hạt" class="w-full text-left px-8 py-3 text-sm text-gray-700 hover:text-brandRed hover:bg-white/70 transition">• Tiêu đen nguyên hạt</button>
+            <button type="button" data-sub-cat="nong-san" data-sub-label="Mật ong hoa cà phê" class="w-full text-left px-8 py-3 text-sm text-gray-700 hover:text-brandRed hover:bg-white/70 transition">• Mật ong hoa cà phê</button>
+          </div>
+        </div>
+
+        <!-- 4. Rau củ quả từ Farm -->
+        <div>
+          <button
+            type="button"
+            data-cat-toggle="rau-cu-qua"
+            class="w-full px-5 py-4 flex items-center justify-between text-left hover:bg-gray-50 transition"
+          >
+            <span class="text-[15px] font-bold text-gray-800 pointer-events-none">🥬 Rau củ quả từ Farm</span>
+            <svg data-chevron="rau-cu-qua" class="w-4 h-4 text-gray-500 chevron-rotate pointer-events-none" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+            </svg>
+          </button>
+          <div id="sub-rau-cu-qua" style="display: none;" class="bg-brandCream/70 border-t border-gray-100">
+            <button type="button" data-sub-cat="rau-cu-qua" data-sub-label="Rau ăn lá tươi sạch mỗi ngày" class="w-full text-left px-8 py-3 text-sm text-gray-700 hover:text-brandRed hover:bg-white/70 transition">• Rau ăn lá tươi sạch mỗi ngày</button>
+            <button type="button" data-sub-cat="rau-cu-qua" data-sub-label="Dâu tây & Cà chua bi tươi" class="w-full text-left px-8 py-3 text-sm text-gray-700 hover:text-brandRed hover:bg-white/70 transition">• Dâu tây &amp; Cà chua bi tươi</button>
+            <button type="button" data-sub-cat="rau-cu-qua" data-sub-label="Bơ sáp & Khoai lang mật" class="w-full text-left px-8 py-3 text-sm text-gray-700 hover:text-brandRed hover:bg-white/70 transition">• Bơ sáp &amp; Khoai lang mật</button>
+            <button type="button" data-sub-cat="rau-cu-qua" data-sub-label="Combo rau củ quả theo mùa" class="w-full text-left px-8 py-3 text-sm text-gray-700 hover:text-brandRed hover:bg-white/70 transition">• Combo rau củ quả theo mùa</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 2: MENU -->
+      <nav id="tabMenuContent" class="hidden divide-y divide-gray-100">
+        <a href="#top" data-go-home class="block px-5 py-4 text-[15px] font-semibold text-gray-700 hover:bg-gray-50 hover:text-brandRed transition">
+          Trang chủ
+        </a>
+        <a href="#about" data-go-home="#about" class="block px-5 py-4 text-[15px] font-semibold text-gray-700 hover:bg-gray-50 hover:text-brandRed transition">
+          Giới thiệu
+        </a>
+        <a
+          href="#lich-su-hinh-thanh"
+          data-open-history
+          class="flex items-center justify-between px-5 py-4 text-[15px] font-extrabold text-brandRed bg-red-50/70 hover:bg-red-50 transition"
+        >
+          <span>Lịch sử hình thành</span>
+          <span class="px-2 py-0.5 rounded-full bg-brandRed text-white text-[10px] font-bold uppercase tracking-wider">10 Năm</span>
+        </a>
+        <a href="#products" data-go-home="#products" class="block px-5 py-4 text-[15px] font-semibold text-gray-700 hover:bg-gray-50 hover:text-brandRed transition">
+          Sản phẩm
+        </a>
+        <a href="#news" data-go-home="#news" class="block px-5 py-4 text-[15px] font-semibold text-gray-700 hover:bg-gray-50 hover:text-brandRed transition">
+          Tin tức &amp; Sự kiện
+        </a>
+        <a href="#footer" data-close-drawer class="block px-5 py-4 text-[15px] font-semibold text-gray-700 hover:bg-gray-50 hover:text-brandRed transition">
+          Liên hệ
+        </a>
+      </nav>
+    </div>
+
+    <!-- Đóng ngăn kéo -->
+    <div class="p-3 border-t border-gray-100 bg-gray-50 flex-shrink-0">
+      <button
+        id="closeDrawerBtn"
+        type="button"
+        class="w-full py-2.5 rounded-xl bg-gray-200 hover:bg-gray-300 text-gray-700 text-xs font-bold transition"
+      >
+        Đóng menu ✕
+      </button>
+    </div>
+  </aside>
+
+  <!-- ==================== 5. NGĂN KÉO GIỎ HÀNG BÊN PHẢI ==================== -->
+  <div id="cart-backdrop" class="fixed inset-0 bg-black/50 hidden z-50"></div>
+  <aside
+    id="cart-drawer"
+    class="fixed top-0 right-0 bottom-0 w-[92vw] max-w-[400px] bg-white shadow-2xl z-50 translate-x-full drawer-transition flex flex-col"
+  >
+    <div class="px-5 py-4 border-b border-gray-100 flex items-center justify-between">
+      <h2 class="text-base sm:text-lg font-extrabold text-brandCoffee">Giỏ hàng của bạn</h2>
+      <button id="closeCartBtn" type="button" class="p-2 rounded-lg text-gray-500 hover:bg-gray-100">✕</button>
+    </div>
+
+    <div id="cartItemsContainer" class="flex-1 overflow-y-auto p-4 space-y-3">
+      <!-- Render bằng JS -->
+    </div>
+
+    <div class="p-4 border-t border-gray-100 bg-gray-50 space-y-3">
+      <div class="flex items-center justify-between text-sm sm:text-base font-extrabold text-brandCoffee">
+        <span>Tổng cộng:</span>
+        <span id="cartTotal" class="text-brandRed">0₫</span>
+      </div>
+
+      <!-- Form thông tin nhận hàng -->
+      <div class="space-y-2">
+        <input id="orderName" type="text" placeholder="Họ và tên *" class="w-full px-3.5 py-2 rounded-xl border border-gray-200 bg-white text-sm focus:outline-none focus:border-brandCoffee" />
+        <input id="orderPhone" type="tel" placeholder="Số điện thoại *" class="w-full px-3.5 py-2 rounded-xl border border-gray-200 bg-white text-sm focus:outline-none focus:border-brandCoffee" />
+        <input id="orderAddress" type="text" placeholder="Địa chỉ nhận hàng *" class="w-full px-3.5 py-2 rounded-xl border border-gray-200 bg-white text-sm focus:outline-none focus:border-brandCoffee" />
+        <textarea id="orderNote" rows="2" placeholder="Ghi chú đơn hàng (nếu có)" class="w-full px-3.5 py-2 rounded-xl border border-gray-200 bg-white text-sm focus:outline-none focus:border-brandCoffee"></textarea>
+      </div>
+
+      <div class="grid grid-cols-1 gap-2">
+        <button
+          id="sendOrderEmailBtn"
+          type="button"
+          class="w-full py-3 rounded-xl bg-brandRed hover:bg-red-700 text-white text-sm font-bold shadow-md active:scale-95 transition"
+        >
+          ✉️ Gửi đơn hàng qua Email
+        </button>
+        <button
+          id="copyOrderBtn"
+          type="button"
+          class="w-full py-2.5 rounded-xl bg-white hover:bg-gray-100 text-brandCoffee border border-brandCoffee/25 text-xs sm:text-sm font-bold transition"
+        >
+          📋 Sao chép nội dung đơn hàng
+        </button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- ==================== 6. MODAL CHI TIẾT SẢN PHẨM ==================== -->
+  <div id="productModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/60 backdrop-blur-[1px]">
+    <div class="bg-white rounded-3xl max-w-lg w-full overflow-hidden shadow-2xl max-h-[90vh] flex flex-col">
+      <div class="relative h-56 sm:h-64 bg-brandCream flex items-center justify-center overflow-hidden flex-shrink-0">
+        <div id="modalProductMedia" class="w-full h-full"></div>
+        <button
+          id="closeProductModalBtn"
+          type="button"
+          class="absolute top-3 right-3 w-9 h-9 rounded-full bg-white/90 hover:bg-white text-gray-700 font-bold shadow flex items-center justify-center"
+        >
+          ✕
+        </button>
+      </div>
+
+      <div class="p-5 sm:p-6 overflow-y-auto space-y-4">
+        <div>
+          <span id="modalProductCat" class="inline-block px-2.5 py-0.5 rounded-full bg-amber-100 text-brandCoffee text-[11px] font-bold uppercase"></span>
+          <h3 id="modalProductName" class="mt-1.5 text-xl font-extrabold text-brandCoffee"></h3>
+          <p id="modalProductPrice" class="mt-1 text-lg font-extrabold text-brandRed"></p>
+        </div>
+
+        <p id="modalProductDesc" class="text-sm text-gray-600 leading-relaxed"></p>
+
+        <!-- Tùy chọn Nguyên Hạt / Xay Bột (chỉ hiện cho Cà Phê) -->
+        <div id="coffeeOptionBox" class="hidden space-y-2">
+          <p class="text-xs font-bold uppercase tracking-wider text-gray-500">Chọn quy cách:</p>
+          <div class="grid grid-cols-2 gap-2.5">
+            <button type="button" data-grind="Xay Bột" class="grind-btn py-2.5 rounded-xl border-2 border-brandCoffee bg-brandCoffee text-white text-xs sm:text-sm font-bold transition">
+              Xay Bột
+            </button>
+            <button type="button" data-grind="Nguyên Hạt" class="grind-btn py-2.5 rounded-xl border-2 border-gray-200 bg-white text-gray-700 text-xs sm:text-sm font-bold transition">
+              Nguyên Hạt
+            </button>
+          </div>
+        </div>
+
+        <!-- Số lượng & Thêm vào giỏ -->
+        <div class="flex items-center gap-3 pt-2">
+          <div class="flex items-center border border-gray-200 rounded-xl overflow-hidden">
+            <button id="modalQtyMinus" type="button" class="px-3.5 py-2.5 bg-gray-50 hover:bg-gray-100 font-bold text-gray-700">−</button>
+            <span id="modalQtyVal" class="px-4 py-2.5 text-sm font-extrabold text-gray-800 min-w-[40px] text-center">1</span>
+            <button id="modalQtyPlus" type="button" class="px-3.5 py-2.5 bg-gray-50 hover:bg-gray-100 font-bold text-gray-700">+</button>
+          </div>
+          <button
+            id="modalAddToCartBtn"
+            type="button"
+            class="flex-1 py-3 rounded-xl bg-[#689F38] hover:bg-brandGreenDark text-white text-sm font-bold shadow-md active:scale-95 transition"
+          >
+            Thêm vào giỏ hàng
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== 7. MODAL ĐỌC TIN TỨC ==================== -->
+  <div id="newsModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/60 backdrop-blur-[1px]">
+    <div class="bg-white rounded-3xl max-w-xl w-full overflow-hidden shadow-2xl max-h-[88vh] flex flex-col">
+      <div class="px-5 py-4 border-b border-gray-100 flex items-center justify-between">
+        <span id="newsModalDate" class="text-xs font-bold text-[#689F38] uppercase"></span>
+        <button id="closeNewsModalBtn" type="button" class="p-1.5 rounded-lg text-gray-500 hover:bg-gray-100">✕</button>
+      </div>
+      <div class="p-5 sm:p-6 overflow-y-auto space-y-4">
+        <h3 id="newsModalTitle" class="text-xl sm:text-2xl font-extrabold text-brandCoffee leading-snug"></h3>
+        <div id="newsModalBody" class="text-sm sm:text-[15px] text-gray-600 leading-relaxed space-y-3"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== 8. THÔNG BÁO TOAST (KHÔNG DÙNG ALERT) ==================== -->
+  <div
+    id="toastBox"
+    class="fixed bottom-5 left-1/2 -translate-x-1/2 z-[10000] px-5 py-3 rounded-full bg-brandCoffee text-white text-xs sm:text-sm font-semibold shadow-xl opacity-0 pointer-events-none transition-all duration-300"
+  ></div>
+
+  <!-- ==================== 9. JAVASCRIPT SẠCH, ĐỘC LẬP ==================== -->
+  <script>
+    (() => {
+      // ---------- DỮ LIỆU ĐỒ HỌA SVG DỰ PHÒNG ĐÚNG CHỦNG LOẠI ----------
+      function getProductSvg(type) {
+        if (type === 'coffee-red') {
+          return `
+            <svg viewBox="0 0 300 220" class="w-full h-full bg-[#FDF6F0]" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <linearGradient id="bagRed" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#D91E18"/>
+                  <stop offset="100%" stop-color="#8A110D"/>
+                </linearGradient>
+              </defs>
+              <circle cx="150" cy="115" r="82" fill="#FDE8DC"/>
+              <path d="M108 38 H192 L185 182 Q150 192 115 182 Z" fill="url(#bagRed)" rx="8"/>
+              <rect x="108" y="38" width="84" height="14" fill="#B51712"/>
+              <text x="150" y="92" text-anchor="middle" fill="#FFFFFF" font-size="11" font-weight="800" font-family="Inter, sans-serif">THANH DUY</text>
+              <text x="150" y="107" text-anchor="middle" fill="#FCD34D" font-size="9" font-weight="600" font-family="Inter, sans-serif">ROASTED COFFEE</text>
+              <ellipse cx="143" cy="135" rx="10" ry="14" transform="rotate(-25 143 135)" fill="#FFFFFF"/>
+              <ellipse cx="158" cy="138" rx="9" ry="13" transform="rotate(20 158 138)" fill="#FDE68A"/>
+            </svg>`;
+        }
+        if (type === 'coffee-white') {
+          return `
+            <svg viewBox="0 0 300 220" class="w-full h-full bg-[#F7F4F1]" xmlns="http://www.w3.org/2000/svg">
+              <circle cx="150" cy="115" r="82" fill="#EFE7DF"/>
+              <path d="M108 38 H192 L185 182 Q150 192 115 182 Z" fill="#FFFFFF" stroke="#D6CCC2" stroke-width="2"/>
+              <text x="150" y="84" text-anchor="middle" fill="#4B1D16" font-size="11" font-weight="800" font-family="Inter, sans-serif">THANH • DUY</text>
+              <text x="150" y="114" text-anchor="middle" fill="#E11D18" font-size="17" font-weight="800" font-style="italic" font-family="Georgia, serif">Robusta</text>
+              <text x="150" y="132" text-anchor="middle" fill="#6E6328" font-size="10" font-weight="700" font-family="Inter, sans-serif">100% NGUYÊN CHẤT</text>
+              <ellipse cx="82" cy="168" rx="11" ry="7" transform="rotate(-20 82 168)" fill="#4B1D16"/>
+              <ellipse cx="218" cy="165" rx="11" ry="7" transform="rotate(25 218 165)" fill="#6B2D22"/>
+            </svg>`;
+        }
+        if (type === 'coffee-cup') {
+          return `
+            <svg viewBox="0 0 300 220" class="w-full h-full bg-[#FAF3EC]" xmlns="http://www.w3.org/2000/svg">
+              <circle cx="150" cy="112" r="80" fill="#F3E2D2"/>
+              <ellipse cx="150" cy="162" rx="68" ry="16" fill="#D6C2B2"/>
+              <path d="M102 95 H198 L190 150 Q150 168 110 150 Z" fill="#FFFFFF" stroke="#C4A893" stroke-width="2"/>
+              <path d="M196 108 C216 108 216 138 192 138" fill="none" stroke="#C4A893" stroke-width="6" stroke-linecap="round"/>
+              <ellipse cx="150" cy="95" rx="48" ry="12" fill="#4B1D16"/>
+              <ellipse cx="150" cy="95" rx="40" ry="8" fill="#8C4A27"/>
+              <path d="M135 72 Q130 58 138 46 M152 68 Q147 54 155 42 M168 72 Q163 58 171 46" fill="none" stroke="#B08968" stroke-width="3" stroke-linecap="round"/>
+            </svg>`;
+        }
+        if (type === 'cashew') {
+          /* Hạt điều rang muối vàng giòn trong chén gỗ - TUYỆT ĐỐI ĐÚNG CHỦNG LOẠI */
+          return `
+            <svg viewBox="0 0 300 220" class="w-full h-full bg-[#FFF9ED]" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <linearGradient id="woodBowl" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#A45A2A"/>
+                  <stop offset="100%" stop-color="#6B3414"/>
+                </linearGradient>
+                <linearGradient id="cashewGold" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#FDE08D"/>
+                  <stop offset="60%" stop-color="#E8A948"/>
+                  <stop offset="100%" stop-color="#C67D24"/>
+                </linearGradient>
+              </defs>
+              <circle cx="150" cy="112" r="82" fill="#FEF0D1"/>
+              <!-- Đổ bóng chén gỗ -->
+              <ellipse cx="150" cy="176" rx="76" ry="13" fill="#E6D2B5"/>
+              <!-- Chén gỗ -->
+              <path d="M72 118 Q76 176 150 176 Q224 176 228 118 Z" fill="url(#woodBowl)"/>
+              <ellipse cx="150" cy="118" rx="78" ry="20" fill="#7D3E19"/>
+              <!-- Các hạt điều cong hình chữ C vàng giòn xếp đầy chén -->
+              <g fill="url(#cashewGold)" stroke="#9C5B16" stroke-width="1.4">
+                <path d="M105 112 C95 96, 118 82, 130 96 C125 104, 118 106, 115 116 Z"/>
+                <path d="M132 104 C126 84, 152 74, 162 92 C154 98, 146 100, 142 110 Z"/>
+                <path d="M164 106 C164 86, 192 82, 196 100 C186 104, 178 106, 174 114 Z"/>
+                <path d="M114 124 C104 110, 128 98, 140 112 C134 118, 126 122, 124 128 Z"/>
+                <path d="M144 124 C140 106, 168 100, 176 116 C166 122, 156 122, 152 129 Z"/>
+                <path d="M174 122 C176 106, 202 104, 206 118 C196 123, 188 124, 182 128 Z"/>
+                <path d="M88 120 C82 106, 102 98, 110 110 C104 116, 98 118, 95 124 Z"/>
+              </g>
+              <!-- Hạt muối trắng li ti lấp lánh -->
+              <g fill="#FFFFFF" opacity="0.9">
+                <circle cx="118" cy="96" r="1.6"/><circle cx="148" cy="90" r="1.6"/>
+                <circle cx="178" cy="96" r="1.6"/><circle cx="132" cy="112" r="1.5"/>
+                <circle cx="162" cy="114" r="1.5"/><circle cx="190" cy="114" r="1.5"/>
+              </g>
+              <!-- 2 hạt điều rơi bên ngoài chén -->
+              <path d="M62 162 C52 152, 68 140, 78 152 C72 157, 68 159, 66 165 Z" fill="url(#cashewGold)" stroke="#9C5B16" stroke-width="1.3"/>
+              <path d="M226 164 C222 150, 242 144, 248 158 C240 162, 234 162, 230 168 Z" fill="url(#cashewGold)" stroke="#9C5B16" stroke-width="1.3"/>
+            </svg>`;
+        }
+        if (type === 'agri') {
+          return `
+            <svg viewBox="0 0 300 220" class="w-full h-full bg-[#FBF6EE]" xmlns="http://www.w3.org/2000/svg">
+              <circle cx="150" cy="112" r="80" fill="#F4E7CE"/>
+              <!-- Hũ mật ong / nông sản -->
+              <rect x="114" y="68" width="72" height="94" rx="16" fill="#F5A623" stroke="#B87314" stroke-width="2"/>
+              <rect x="122" y="52" width="56" height="18" rx="5" fill="#4B1D16"/>
+              <rect x="122" y="96" width="56" height="36" rx="6" fill="#FFFFFF"/>
+              <text x="150" y="114" text-anchor="middle" fill="#4B1D16" font-size="9" font-weight="800" font-family="Inter, sans-serif">THANH DUY</text>
+              <text x="150" y="126" text-anchor="middle" fill="#689F38" font-size="8" font-weight="700" font-family="Inter, sans-serif">NÔNG SẢN SẠCH</text>
+              <!-- Hạt tiêu đen -->
+              <circle cx="88" cy="156" r="6" fill="#2D241E"/>
+              <circle cx="99" cy="164" r="5" fill="#3F332B"/>
+              <circle cx="212" cy="158" r="6" fill="#2D241E"/>
+              <circle cx="202" cy="166" r="5" fill="#3F332B"/>
+            </svg>`;
+        }
+        /* Rau củ quả từ Farm */
+        return `
+          <svg viewBox="0 0 300 220" class="w-full h-full bg-[#F2F9EE]" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="150" cy="112" r="82" fill="#DFF1D5"/>
+            <!-- Giỏ mây -->
+            <path d="M78 122 H222 L206 174 Q150 184 94 174 Z" fill="#C98A4B" stroke="#8C5828" stroke-width="2"/>
+            <!-- Rau xanh -->
+            <circle cx="115" cy="110" r="26" fill="#689F38"/>
+            <circle cx="145" cy="98" r="28" fill="#4E7A27"/>
+            <circle cx="182" cy="108" r="24" fill="#7CB342"/>
+            <!-- Cà chua bi & dâu tây đỏ mọng -->
+            <circle cx="132" cy="118" r="12" fill="#E11D18"/>
+            <circle cx="164" cy="116" r="11" fill="#EF4444"/>
+            <path d="M188 122 L205 102 L212 122 Z" fill="#F97316"/>
+          </svg>`;
+      }
+
+      // ---------- DỮ LIỆU 12 SẢN PHẨM (4 DANH MỤC) ----------
+      const PRODUCTS = [
+        // Cà Phê
+        {
+          id: 'cp-1',
+          cat: 'ca-phe',
+          catName: 'Cà Phê',
+          name: 'Cà phê túi đỏ 500g',
+          price: 165000,
+          unit: 'Túi 500g',
+          img: 'images/ca-phe-tui-do-500g.jpg',
+          svgType: 'coffee-red',
+          desc: 'Cà phê rang mộc nguyên chất, hương thơm nồng nàn, hậu vị ngọt dịu. Thích hợp pha phin truyền thống hoặc pha máy mỗi sáng.',
+        },
+        {
+          id: 'cp-2',
+          cat: 'ca-phe',
+          catName: 'Cà Phê',
+          name: 'Cà phê Robusta 100%',
+          price: 155000,
+          unit: 'Túi 500g',
+          img: 'images/ca-phe-robusta-100.jpg',
+          svgType: 'coffee-white',
+          desc: '100% hạt Robusta chín mọng tuyển chọn, rang chuẩn gu đậm đà, vị đắng thanh hài hòa, không pha trộn tạp chất.',
+        },
+        {
+          id: 'cp-3',
+          cat: 'ca-phe',
+          catName: 'Cà Phê',
+          name: 'Cà phê rang xay đặc biệt',
+          price: 185000,
+          unit: 'Túi 500g',
+          img: 'images/ca-phe-rang-xay-dac-biet.jpg',
+          svgType: 'coffee-cup',
+          desc: 'Phối trộn tinh tế giữa Robusta đậm đà và Arabica thơm thanh, cân bằng hoàn hảo hương thơm và độ sánh quyện.',
+        },
+        // Hạt điều
+        {
+          id: 'hd-1',
+          cat: 'hat-dieu',
+          catName: 'Hạt điều',
+          name: 'Hạt điều rang muối vỏ lụa',
+          price: 175000,
+          unit: 'Hộp 500g',
+          img: 'images/hat-dieu-vo-lua.jpg',
+          svgType: 'cashew',
+          desc: 'Hạt điều loại 1 tuyển chọn chắc mẩy, rang củi cùng muối tinh giữ nguyên lớp vỏ lụa giúp hạt giòn rụm và thơm béo dài lâu.',
+        },
+        {
+          id: 'hd-2',
+          cat: 'hat-dieu',
+          catName: 'Hạt điều',
+          name: 'Hạt điều nhân trắng rang muối',
+          price: 190000,
+          unit: 'Hộp 500g',
+          img: 'images/hat-dieu-nhan-trang.jpg',
+          svgType: 'cashew',
+          desc: 'Hạt điều tách sạch vỏ lụa tiện lợi, vị mặn nhẹ thanh tao hòa quyện độ béo bùi tự nhiên, ăn liền không cần bóc vỏ.',
+        },
+        {
+          id: 'hd-3',
+          cat: 'hat-dieu',
+          catName: 'Hạt điều',
+          name: 'Hạt điều rang tỏi ớt',
+          price: 185000,
+          unit: 'Hộp 500g',
+          img: 'images/hat-dieu-toi-ot.jpg',
+          svgType: 'cashew',
+          desc: 'Hạt điều giòn tan áo lớp tỏi phi thơm lừng và vị cay nhẹ kích thích vị giác, món ăn vặt và quà biếu được ưa chuộng.',
+        },
+        // Nông sản
+        {
+          id: 'ns-1',
+          cat: 'nong-san',
+          catName: 'Nông sản',
+          name: 'Tiêu đen nguyên hạt tuyển chọn',
+          price: 135000,
+          unit: 'Túi 500g',
+          img: 'images/tieu-den.jpg',
+          svgType: 'agri',
+          desc: 'Hạt tiêu đen chắc nặng, phơi nắng tự nhiên, cay nồng và thơm dịu, nâng tầm hương vị cho mọi món ăn gia đình.',
+        },
+        {
+          id: 'ns-2',
+          cat: 'nong-san',
+          catName: 'Nông sản',
+          name: 'Mật ong hoa cà phê nguyên chất',
+          price: 195000,
+          unit: 'Chai 500ml',
+          img: 'images/mat-ong-hoa-ca-phe.jpg',
+          svgType: 'agri',
+          desc: 'Mật ong thu hoạch đúng mùa hoa cà phê nở rộ, màu vàng hổ phách sánh mịn, vị ngọt thanh tự nhiên không lắng đường.',
+        },
+        {
+          id: 'ns-3',
+          cat: 'nong-san',
+          catName: 'Nông sản',
+          name: 'Nông sản tuyển chọn theo mùa',
+          price: 160000,
+          unit: 'Set 1kg',
+          img: 'images/nong-san-theo-mua.jpg',
+          svgType: 'agri',
+          desc: 'Tổng hợp các đặc sản nông sản vùng miền chọn lọc kỹ theo từng mùa vụ, đảm bảo tươi mới và rõ ràng nguồn gốc.',
+        },
+        // Rau củ quả từ Farm
+        {
+          id: 'rc-1',
+          cat: 'rau-cu-qua',
+          catName: 'Rau củ quả từ Farm',
+          name: 'Rau ăn lá tươi sạch mỗi ngày',
+          price: 65000,
+          unit: 'Combo 1kg',
+          img: 'images/rau-an-la.jpg',
+          svgType: 'veggie',
+          desc: 'Các loại rau ăn lá tươi non thu hoạch buổi sáng sớm từ nông trại Thanh Duy Farm, giòn ngọt tự nhiên và an toàn.',
+        },
+        {
+          id: 'rc-2',
+          cat: 'rau-cu-qua',
+          catName: 'Rau củ quả từ Farm',
+          name: 'Dâu tây & Cà chua bi tươi',
+          price: 145000,
+          unit: 'Hộp 500g',
+          img: 'images/dau-tay-ca-chua-bi.jpg',
+          svgType: 'veggie',
+          desc: 'Dâu tây chín mọng và cà chua bi ngọt thanh hái trực tiếp tại vườn, giàu vitamin, đóng hộp cẩn thận giữ trọn độ tươi.',
+        },
+        {
+          id: 'rc-3',
+          cat: 'rau-cu-qua',
+          catName: 'Rau củ quả từ Farm',
+          name: 'Combo rau củ quả theo mùa',
+          price: 150000,
+          unit: 'Thùng 3kg',
+          img: 'images/combo-rau-cu.jpg',
+          svgType: 'veggie',
+          desc: 'Gồm rau ăn lá, bơ sáp, khoai lang mật và củ quả tươi theo mùa từ nông trại Thanh Duy Farm, đủ đầy cho bữa cơm cả tuần.',
+        },
+      ];
+
+      // ---------- DỮ LIỆU TIN TỨC & SỰ KIỆN ----------
+      const NEWS_LIST = [
+        {
+          id: 'n-1',
+          date: '15/03/2026',
+          title: 'Thanh Duy Farm kỷ niệm hành trình 10 năm giữ trọn chất lượng thật',
+          excerpt: 'Từ những hạt cà phê rang mộc đầu tiên năm 2016 đến hệ sinh thái Cà phê – Hạt điều – Nông sản – Rau củ quả hôm nay.',
+          svgType: 'coffee-red',
+          body: [
+            'Tròn 10 năm từ ngày khởi đầu (2016 – 2026), Thanh Duy Farm luôn kiên định với triết lý "Chất Lượng làm nên mọi sản phẩm".',
+            'Chúng tôi không ngừng hoàn thiện quy trình tuyển chọn nguồn nguyên liệu từ nhiều vùng đất đặc trưng và phát triển nguồn rau củ quả tươi sạch từ nông trại Thanh Duy Farm.',
+            'Cảm ơn Quý khách hàng và đối tác đã luôn tin tưởng đồng hành cùng Thanh Duy trong suốt chặng đường vừa qua.'
+          ],
+        },
+        {
+          id: 'n-2',
+          date: '02/03/2026',
+          title: 'Bí quyết chọn hạt điều rang muối giòn bùi, chuẩn vị tự nhiên',
+          excerpt: 'Cách nhận biết hạt điều loại 1 chắc mẩy, không hôi dầu và giữ được độ giòn thơm lâu nhất khi bảo quản tại nhà.',
+          svgType: 'cashew',
+          body: [
+            'Hạt điều ngon đạt chuẩn có kích thước đồng đều, nhân chắc, bề mặt vàng sáng tự nhiên và khi cắn vào có độ giòn rụm kèm hậu vị béo bùi.',
+            'Tại Thanh Duy Farm, từng mẻ hạt điều đều được sàng lọc kỹ trước khi rang muối vừa lửa, tuyệt đối không dùng chất bảo quản.',
+            'Sau khi mở hộp, bạn chỉ cần đậy kín nắp và để nơi khô ráo là hạt điều vẫn giữ trọn độ giòn ngon.'
+          ],
+        },
+        {
+          id: 'n-3',
+          date: '18/02/2026',
+          title: 'Thu hoạch rau củ quả tươi sạch mỗi sáng tại nông trại Thanh Duy Farm',
+          excerpt: 'Quy trình hái sớm, sơ chế nhẹ nhàng và đóng gói cẩn thận giúp rau củ giữ nguyên độ giòn ngọt khi đến tay gia đình bạn.',
+          svgType: 'veggie',
+          body: [
+            'Rau củ quả tại nông trại Thanh Duy Farm được thu hoạch vào khung giờ sáng sớm khi sương vừa tan để giữ lượng nước và vị ngọt tự nhiên cao nhất.',
+            'Từ rau ăn lá, cà chua bi, dâu tây đến bơ sáp và khoai lang mật đều được kiểm tra kỹ trước khi giao đến khách hàng.'
+          ],
+        },
+      ];
+
+      // ---------- TRẠNG THÁI ỨNG DỤNG ----------
+      let currentCat = 'all';
+      let searchQuery = '';
+      let cart = [];
+      let activeProduct = null;
+      let selectedGrind = 'Xay Bột';
+      let modalQty = 1;
+      let currentSlide = 0;
+      let slideTimer = null;
+
+      // ---------- HÀM TIỆN ÍCH ----------
+      function formatVND(num) {
+        return num.toLocaleString('vi-VN') + '₫';
+      }
+
+      let toastTimer = null;
+      function showToast(msg) {
+        const box = document.getElementById('toastBox');
+        box.textContent = msg;
+        box.classList.remove('opacity-0', 'pointer-events-none');
+        box.classList.add('opacity-100');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          box.classList.add('opacity-0', 'pointer-events-none');
+          box.classList.remove('opacity-100');
+        }, 2500);
+      }
+
+      // ---------- 1. CHUYỂN ĐỔI 2 VIEW (#home-view & #history-view) ----------
+      const homeViewEl = document.getElementById('home-view');
+      const historyViewEl = document.getElementById('history-view');
+
+      function showHistoryView(updateHash = true) {
+        homeViewEl.classList.add('hidden');
+        historyViewEl.classList.remove('hidden');
+        if (updateHash && window.location.hash !== '#lich-su-hinh-thanh') {
+          history.pushState({ view: 'history' }, '', '#lich-su-hinh-thanh');
+        }
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+
+      function showHomeView(targetSelector = '', updateHash = true) {
+        historyViewEl.classList.add('hidden');
+        homeViewEl.classList.remove('hidden');
+
+        if (updateHash) {
+          if (targetSelector && targetSelector !== '#top') {
+            history.pushState({ view: 'home' }, '', targetSelector);
+          } else if (window.location.hash === '#lich-su-hinh-thanh') {
+            history.pushState({ view: 'home' }, '', window.location.pathname + window.location.search);
+          }
+        }
+
+        if (targetSelector && targetSelector !== '#top') {
+          const el = document.querySelector(targetSelector);
+          if (el) {
+            requestAnimationFrame(() => el.scrollIntoView({ behavior: 'smooth' }));
+            return;
+          }
+        }
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+
+      window.addEventListener('popstate', () => {
+        if (window.location.hash === '#lich-su-hinh-thanh') {
+          showHistoryView(false);
+        } else {
+          showHomeView(window.location.hash || '', false);
+        }
+      });
+
+      // ---------- 2. HERO SLIDER ----------
+      const heroSlides = document.getElementById('heroSlides');
+      const slideDots = document.querySelectorAll('[data-slide-dot]');
+      const totalSlides = 3;
+
+      function goToSlide(idx) {
+        currentSlide = (idx + totalSlides) % totalSlides;
+        heroSlides.style.transform = `translateX(-${currentSlide * 100}%)`;
+        slideDots.forEach((dot, i) => {
+          if (i === currentSlide) {
+            dot.classList.add('w-6', 'bg-brandOrange');
+            dot.classList.remove('w-2', 'bg-white/60');
+          } else {
+            dot.classList.remove('w-6', 'bg-brandOrange');
+            dot.classList.add('w-2', 'bg-white/60');
+          }
+        });
+      }
+
+      function startAutoSlide() {
+        clearInterval(slideTimer);
+        slideTimer = setInterval(() => goToSlide(currentSlide + 1), 5500);
+      }
+
+      document.getElementById('prevSlideBtn').addEventListener('click', () => {
+        goToSlide(currentSlide - 1);
+        startAutoSlide();
+      });
+      document.getElementById('nextSlideBtn').addEventListener('click', () => {
+        goToSlide(currentSlide + 1);
+        startAutoSlide();
+      });
+      slideDots.forEach((dot) => {
+        dot.addEventListener('click', () => {
+          goToSlide(Number(dot.getAttribute('data-slide-dot')));
+          startAutoSlide();
+        });
+      });
+
+      // ---------- 3. NGĂN KÉO MENU (#nav-drawer) & XỔ DỌC DANH MỤC ----------
+      const navDrawer = document.getElementById('nav-drawer');
+      const drawerBackdrop = document.getElementById('drawer-backdrop');
+      const tabCatBtn = document.getElementById('tabCatBtn');
+      const tabMenuBtn = document.getElementById('tabMenuBtn');
+      const tabCatContent = document.getElementById('tabCatContent');
+      const tabMenuContent = document.getElementById('tabMenuContent');
+
+      function openDrawer() {
+        drawerBackdrop.classList.remove('hidden');
+        navDrawer.classList.remove('-translate-x-full');
+        document.body.style.overflow = 'hidden';
+      }
+
+      function closeDrawer() {
+        navDrawer.classList.add('-translate-x-full');
+        drawerBackdrop.classList.add('hidden');
+        document.body.style.overflow = '';
+      }
+
+      document.getElementById('openDrawerBtn').addEventListener('click', openDrawer);
+      document.getElementById('closeDrawerBtn').addEventListener('click', closeDrawer);
+      drawerBackdrop.addEventListener('click', closeDrawer);
+
+      tabCatBtn.addEventListener('click', () => {
+        tabCatContent.classList.remove('hidden');
+        tabMenuContent.classList.add('hidden');
+        tabCatBtn.className = 'py-4 text-xs sm:text-sm font-extrabold tracking-wide text-brandCoffee bg-white border-b-2 border-[#689F38] transition';
+        tabMenuBtn.className = 'py-4 text-xs sm:text-sm font-bold tracking-wide text-gray-500 hover:text-gray-800 border-b-2 border-transparent transition';
+      });
+
+      tabMenuBtn.addEventListener('click', () => {
+        tabMenuContent.classList.remove('hidden');
+        tabCatContent.classList.add('hidden');
+        tabMenuBtn.className = 'py-4 text-xs sm:text-sm font-extrabold tracking-wide text-brandCoffee bg-white border-b-2 border-[#689F38] transition';
+        tabCatBtn.className = 'py-4 text-xs sm:text-sm font-bold tracking-wide text-gray-500 hover:text-gray-800 border-b-2 border-transparent transition';
+      });
+
+      // Bắt sự kiện xổ dọc danh mục chuẩn xác bằng e.target.closest('[data-cat-toggle]')
+      tabCatContent.addEventListener('click', (e) => {
+        const toggleBtn = e.target.closest('[data-cat-toggle]');
+        if (toggleBtn) {
+          const slug = toggleBtn.getAttribute('data-cat-toggle');
+          const subBox = document.getElementById('sub-' + slug);
+          const chevron = toggleBtn.querySelector('[data-chevron="' + slug + '"]');
+          if (subBox) {
+            const isHidden = subBox.style.display === 'none' || subBox.style.display === '';
+            subBox.style.display = isHidden ? 'block' : 'none';
+            if (chevron) chevron.classList.toggle('is-open', isHidden);
+          }
+          return;
+        }
+
+        const subBtn = e.target.closest('[data-sub-cat]');
+        if (subBtn) {
+          const catSlug = subBtn.getAttribute('data-sub-cat');
+          const subLabel = subBtn.getAttribute('data-sub-label');
+          closeDrawer();
+          setCategoryFilter(catSlug, true, subLabel);
+        }
+      });
+
+      // ---------- 4. RENDER & LỌC SẢN PHẨM ----------
+      const productGrid = document.getElementById('productGrid');
+      const emptyState = document.getElementById('emptyState');
+      const activeFilterLabel = document.getElementById('activeFilterLabel');
+      const filterPills = document.querySelectorAll('.filter-pill');
+
+      function updateFilterPills() {
+        filterPills.forEach((btn) => {
+          const isActive = btn.getAttribute('data-filter') === currentCat;
+          if (isActive) {
+            btn.className = 'filter-pill px-4 py-2 rounded-full text-xs sm:text-sm font-bold whitespace-nowrap transition bg-brandCoffee text-white shadow-sm';
+          } else {
+            btn.className = 'filter-pill px-4 py-2 rounded-full text-xs sm:text-sm font-bold whitespace-nowrap transition bg-white text-gray-700 border border-gray-200 hover:border-brandCoffee';
+          }
+        });
+      }
+
+      function renderProducts(customLabel = '') {
+        const q = searchQuery.trim().toLowerCase();
+        const filtered = PRODUCTS.filter((p) => {
+          const matchCat = currentCat === 'all' || p.cat === currentCat;
+          const matchText =
+            !q ||
+            p.name.toLowerCase().includes(q) ||
+            p.catName.toLowerCase().includes(q) ||
+            p.desc.toLowerCase().includes(q);
+          return matchCat && matchText;
+        });
+
+        if (filtered.length === 0) {
+          productGrid.innerHTML = '';
+          emptyState.classList.remove('hidden');
+          activeFilterLabel.textContent = 'Không tìm thấy sản phẩm phù hợp';
+          return;
+        }
+
+        emptyState.classList.add('hidden');
+        activeFilterLabel.textContent = customLabel
+          ? `Đang xem: ${customLabel} (${filtered.length} sản phẩm)`
+          : `Hiển thị ${filtered.length} sản phẩm`;
+
+        productGrid.innerHTML = filtered
+          .map(
+            (p) => `
+          <article
+            data-product-id="${p.id}"
+            class="product-card group bg-white rounded-2xl border border-gray-100 shadow-sm hover:shadow-md transition overflow-hidden flex flex-col cursor-pointer"
+          >
+            <div class="relative aspect-[4/3] bg-brandCream overflow-hidden">
+              <img
+                src="${p.img}"
+                alt="${p.name}"
+                onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');"
+                class="w-full h-full object-cover group-hover:scale-105 transition duration-300"
+              />
+              <div class="hidden w-full h-full">${getProductSvg(p.svgType)}</div>
+              <span class="absolute top-2 left-2 px-2.5 py-0.5 rounded-full bg-white/90 text-brandCoffee text-[10px] font-bold shadow-xs">
+                ${p.catName}
+              </span>
+            </div>
+            <div class="p-3 sm:p-4 flex-1 flex flex-col justify-between">
+              <div>
+                <h3 class="text-xs sm:text-sm font-extrabold text-brandCoffee line-clamp-2 group-hover:text-brandRed transition">
+                  ${p.name}
+                </h3>
+                <p class="text-[11px] text-gray-400 mt-0.5">${p.unit}</p>
+              </div>
+              <div class="mt-3 flex items-center justify-between gap-2">
+                <span class="text-sm sm:text-base font-extrabold text-brandRed">${formatVND(p.price)}</span>
+                <span class="px-2.5 py-1 rounded-full bg-[#689F38]/15 text-brandGreenDark text-[11px] font-bold">
+                  Xem
+                </span>
+              </div>
+            </div>
+          </article>`
+          )
+          .join('');
+      }
+
+      function setCategoryFilter(catSlug, shouldScroll = false, customLabel = '') {
+        currentCat = catSlug;
+        updateFilterPills();
+        renderProducts(customLabel);
+        if (shouldScroll) {
+          showHomeView('#products');
+        }
+      }
+
+      filterPills.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          setCategoryFilter(btn.getAttribute('data-filter'), false);
+        });
+      });
+
+      document.getElementById('resetFilterBtn').addEventListener('click', () => {
+        searchQuery = '';
+        searchInput.value = '';
+        clearSearchBtn.classList.add('hidden');
+        setCategoryFilter('all', false);
+      });
+
+      // Tìm kiếm thời gian thực
+      const searchInput = document.getElementById('searchInput');
+      const clearSearchBtn = document.getElementById('clearSearchBtn');
+
+      searchInput.addEventListener('input', (e) => {
+        searchQuery = e.target.value;
+        clearSearchBtn.classList.toggle('hidden', !searchQuery);
+        if (historyViewEl && !historyViewEl.classList.contains('hidden')) {
+          showHomeView('#products');
+        }
+        renderProducts();
+      });
+
+      clearSearchBtn.addEventListener('click', () => {
+        searchQuery = '';
+        searchInput.value = '';
+        clearSearchBtn.classList.add('hidden');
+        renderProducts();
+      });
+
+      document.getElementById('searchSubmitBtn').addEventListener('click', () => {
+        showHomeView('#products');
+        renderProducts();
+      });
+
+      // ---------- 5. MODAL CHI TIẾT SẢN PHẨM ----------
+      const productModal = document.getElementById('productModal');
+      const coffeeOptionBox = document.getElementById('coffeeOptionBox');
+      const grindBtns = document.querySelectorAll('.grind-btn');
+
+      function openProductModal(prodId) {
+        const prod = PRODUCTS.find((p) => p.id === prodId);
+        if (!prod) return;
+        activeProduct = prod;
+        modalQty = 1;
+        selectedGrind = 'Xay Bột';
+
+        document.getElementById('modalProductMedia').innerHTML = `
+          <img src="${prod.img}" alt="${prod.name}" onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');" class="w-full h-full object-cover" />
+          <div class="hidden w-full h-full">${getProductSvg(prod.svgType)}</div>
+        `;
+        document.getElementById('modalProductCat').textContent = prod.catName;
+        document.getElementById('modalProductName').textContent = `${prod.name} (${prod.unit})`;
+        document.getElementById('modalProductPrice').textContent = formatVND(prod.price);
+        document.getElementById('modalProductDesc').textContent = prod.desc;
+        document.getElementById('modalQtyVal').textContent = modalQty;
+
+        if (prod.cat === 'ca-phe') {
+          coffeeOptionBox.classList.remove('hidden');
+          updateGrindButtons();
+        } else {
+          coffeeOptionBox.classList.add('hidden');
+        }
+
+        productModal.classList.remove('hidden');
+        productModal.classList.add('flex');
+      }
+
+      function closeProductModal() {
+        productModal.classList.add('hidden');
+        productModal.classList.remove('flex');
+      }
+
+      function updateGrindButtons() {
+        grindBtns.forEach((btn) => {
+          const isSelected = btn.getAttribute('data-grind') === selectedGrind;
+          btn.className = isSelected
+            ? 'grind-btn py-2.5 rounded-xl border-2 border-brandCoffee bg-brandCoffee text-white text-xs sm:text-sm font-bold transition'
+            : 'grind-btn py-2.5 rounded-xl border-2 border-gray-200 bg-white text-gray-700 text-xs sm:text-sm font-bold transition';
+        });
+      }
+
+      grindBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          selectedGrind = btn.getAttribute('data-grind');
+          updateGrindButtons();
+        });
+      });
+
+      productGrid.addEventListener('click', (e) => {
+        const card = e.target.closest('.product-card');
+        if (card) openProductModal(card.getAttribute('data-product-id'));
+      });
+
+      document.getElementById('closeProductModalBtn').addEventListener('click', closeProductModal);
+      productModal.addEventListener('click', (e) => {
+        if (e.target === productModal) closeProductModal();
+      });
+
+      document.getElementById('modalQtyMinus').addEventListener('click', () => {
+        if (modalQty > 1) {
+          modalQty--;
+          document.getElementById('modalQtyVal').textContent = modalQty;
+        }
+      });
+
+      document.getElementById('modalQtyPlus').addEventListener('click', () => {
+        modalQty++;
+        document.getElementById('modalQtyVal').textContent = modalQty;
+      });
+
+      document.getElementById('modalAddToCartBtn').addEventListener('click', () => {
+        if (!activeProduct) return;
+        const variant = activeProduct.cat === 'ca-phe' ? selectedGrind : '';
+        const key = activeProduct.id + '|' + variant;
+        const existing = cart.find((item) => item.key === key);
+        if (existing) {
+          existing.qty += modalQty;
+        } else {
+          cart.push({
+            key,
+            name: activeProduct.name,
+            unit: activeProduct.unit,
+            variant,
+            price: activeProduct.price,
+            qty: modalQty,
+          });
+        }
+        renderCart();
+        closeProductModal();
+        showToast(`Đã thêm "${activeProduct.name}" vào giỏ hàng!`);
+      });
+
+      // ---------- 6. GIỎ HÀNG & GỬI ĐƠN QUA EMAIL ----------
+      const cartDrawer = document.getElementById('cart-drawer');
+      const cartBackdrop = document.getElementById('cart-backdrop');
+      const cartItemsContainer = document.getElementById('cartItemsContainer');
+      const cartBadge = document.getElementById('cartBadge');
+      const cartTotal = document.getElementById('cartTotal');
+
+      function openCart() {
+        cartBackdrop.classList.remove('hidden');
+        cartDrawer.classList.remove('translate-x-full');
+        document.body.style.overflow = 'hidden';
+      }
+
+      function closeCart() {
+        cartDrawer.classList.add('translate-x-full');
+        cartBackdrop.classList.add('hidden');
+        document.body.style.overflow = '';
+      }
+
+      document.getElementById('openCartBtn').addEventListener('click', openCart);
+      document.getElementById('closeCartBtn').addEventListener('click', closeCart);
+      cartBackdrop.addEventListener('click', closeCart);
+
+      function renderCart() {
+        const totalCount = cart.reduce((sum, item) => sum + item.qty, 0);
+        const totalAmount = cart.reduce((sum, item) => sum + item.price * item.qty, 0);
+        cartBadge.textContent = totalCount;
+        cartTotal.textContent = formatVND(totalAmount);
+
+        if (cart.length === 0) {
+          cartItemsContainer.innerHTML = `
+            <div class="py-12 text-center text-gray-400 text-sm">
+              Giỏ hàng đang trống.<br/>Hãy chọn sản phẩm yêu thích của bạn nhé!
+            </div>`;
+          return;
+        }
+
+        cartItemsContainer.innerHTML = cart
+          .map(
+            (item, idx) => `
+          <div class="p-3 rounded-2xl bg-gray-50 border border-gray-100 flex items-center justify-between gap-3">
+            <div class="min-w-0">
+              <h4 class="text-sm font-bold text-brandCoffee truncate">${item.name}</h4>
+              <p class="text-xs text-gray-500">
+                ${item.unit}${item.variant ? ' • ' + item.variant : ''} — <span class="text-brandRed font-bold">${formatVND(item.price)}</span>
+              </p>
+            </div>
+            <div class="flex items-center gap-1.5 flex-shrink-0">
+              <button type="button" data-cart-dec="${idx}" class="w-7 h-7 rounded-lg bg-white border border-gray-200 font-bold text-gray-700">−</button>
+              <span class="w-6 text-center text-xs font-extrabold">${item.qty}</span>
+              <button type="button" data-cart-inc="${idx}" class="w-7 h-7 rounded-lg bg-white border border-gray-200 font-bold text-gray-700">+</button>
+              <button type="button" data-cart-del="${idx}" class="ml-1 text-gray-400 hover:text-brandRed text-xs font-bold px-1">✕</button>
+            </div>
+          </div>`
+          )
+          .join('');
+      }
+
+      cartItemsContainer.addEventListener('click', (e) => {
+        const inc = e.target.closest('[data-cart-inc]');
+        const dec = e.target.closest('[data-cart-dec]');
+        const del = e.target.closest('[data-cart-del]');
+        if (inc) {
+          cart[Number(inc.getAttribute('data-cart-inc'))].qty++;
+          renderCart();
+        } else if (dec) {
+          const i = Number(dec.getAttribute('data-cart-dec'));
+          if (cart[i].qty > 1) cart[i].qty--;
+          else cart.splice(i, 1);
+          renderCart();
+        } else if (del) {
+          cart.splice(Number(del.getAttribute('data-cart-del')), 1);
+          renderCart();
+        }
+      });
+
+      function buildOrderText() {
+        const name = document.getElementById('orderName').value.trim();
+        const phone = document.getElementById('orderPhone').value.trim();
+        const address = document.getElementById('orderAddress').value.trim();
+        const note = document.getElementById('orderNote').value.trim();
+
+        if (cart.length === 0) {
+          showToast('Giỏ hàng đang trống!');
+          return null;
+        }
+        if (!name || !phone || !address) {
+          showToast('Vui lòng nhập đầy đủ Họ tên, SĐT và Địa chỉ!');
+          return null;
+        }
+
+        const total = cart.reduce((s, i) => s + i.price * i.qty, 0);
+        const lines = [
+          'ĐƠN ĐẶT HÀNG - THANH DUY FARM',
+          '--------------------------------',
+          `Khách hàng: ${name}`,
+          `Số điện thoại: ${phone}`,
+          `Địa chỉ nhận hàng: ${address}`,
+          note ? `Ghi chú: ${note}` : '',
+          '--------------------------------',
+          'Danh sách sản phẩm:',
+          ...cart.map(
+            (i, idx) =>
+              `${idx + 1}. ${i.name} (${i.unit}${i.variant ? ' - ' + i.variant : ''}) x ${i.qty} = ${formatVND(i.price * i.qty)}`
+          ),
+          '--------------------------------',
+          `TỔNG CỘNG: ${formatVND(total)}`,
+        ].filter(Boolean);
+
+        return lines.join('\n');
+      }
+
+      document.getElementById('sendOrderEmailBtn').addEventListener('click', () => {
+        const text = buildOrderText();
+        if (!text) return;
+        const subject = encodeURIComponent('Đơn đặt hàng mới - Thanh Duy Farm');
+        const body = encodeURIComponent(text);
+        window.location.href = `mailto:farmthanhduy@gmail.com?subject=${subject}&body=${body}`;
+        showToast('Đang mở ứng dụng Email để gửi đơn hàng...');
+      });
+
+      document.getElementById('copyOrderBtn').addEventListener('click', () => {
+        const text = buildOrderText();
+        if (!text) return;
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        try {
+          document.execCommand('copy');
+          showToast('Đã sao chép nội dung đơn hàng!');
+        } catch (err) {
+          showToast('Không thể sao chép, vui lòng thử lại.');
+        }
+        document.body.removeChild(ta);
+      });
+
+      // ---------- 7. TIN TỨC & SỰ KIỆN ----------
+      const newsGrid = document.getElementById('newsGrid');
+      const newsModal = document.getElementById('newsModal');
+
+      function renderNews() {
+        newsGrid.innerHTML = NEWS_LIST.map(
+          (n) => `
+          <article
+            data-news-id="${n.id}"
+            class="news-card bg-white rounded-2xl border border-gray-100 shadow-sm hover:shadow-md transition overflow-hidden flex flex-col cursor-pointer"
+          >
+            <div class="aspect-[16/10] bg-brandCream overflow-hidden">
+              ${getProductSvg(n.svgType)}
+            </div>
+            <div class="p-4 sm:p-5 flex-1 flex flex-col justify-between">
+              <div>
+                <span class="text-[11px] font-bold text-[#689F38]">${n.date}</span>
+                <h3 class="mt-1 text-base font-extrabold text-brandCoffee leading-snug hover:text-brandRed transition">
+                  ${n.title}
+                </h3>
+                <p class="mt-2 text-xs sm:text-sm text-gray-500 line-clamp-2">${n.excerpt}</p>
+              </div>
+              <span class="mt-3 inline-block text-xs font-bold text-brandOrange">Đọc chi tiết →</span>
+            </div>
+          </article>`
+        ).join('');
+      }
+
+      newsGrid.addEventListener('click', (e) => {
+        const card = e.target.closest('.news-card');
+        if (!card) return;
+        const article = NEWS_LIST.find((n) => n.id === card.getAttribute('data-news-id'));
+        if (!article) return;
+        document.getElementById('newsModalDate').textContent = article.date;
+        document.getElementById('newsModalTitle').textContent = article.title;
+        document.getElementById('newsModalBody').innerHTML = article.body.map((p) => `<p>${p}</p>`).join('');
+        newsModal.classList.remove('hidden');
+        newsModal.classList.add('flex');
+      });
+
+      document.getElementById('closeNewsModalBtn').addEventListener('click', () => {
+        newsModal.classList.add('hidden');
+        newsModal.classList.remove('flex');
+      });
+      newsModal.addEventListener('click', (e) => {
+        if (e.target === newsModal) {
+          newsModal.classList.add('hidden');
+          newsModal.classList.remove('flex');
+        }
+      });
+
+      // ---------- 8. BẮT SỰ KIỆN ĐIỀU HƯỚNG TOÀN TRANG ----------
+      document.addEventListener('click', (e) => {
+        const openHistory = e.target.closest('[data-open-history]');
+        if (openHistory) {
+          e.preventDefault();
+          closeDrawer();
+          showHistoryView(true);
+          return;
+        }
+
+        const goHome = e.target.closest('[data-go-home]');
+        if (goHome) {
+          e.preventDefault();
+          closeDrawer();
+          const target = goHome.getAttribute('data-go-home') || '';
+          showHomeView(target, true);
+          return;
+        }
+
+        const quickCat = e.target.closest('[data-quick-cat]');
+        if (quickCat) {
+          e.preventDefault();
+          setCategoryFilter(quickCat.getAttribute('data-quick-cat'), true);
+          return;
+        }
+
+        if (e.target.closest('[data-close-drawer]')) {
+          closeDrawer();
+        }
+      });
+
+      // ---------- KHỞI CHẠY ----------
+      renderProducts();
+      renderNews();
+      renderCart();
+      startAutoSlide();
+      if (window.location.hash === '#lich-su-hinh-thanh') {
+        showHistoryView(false);
+      }
+    })();
+  </script>
+</body>
+</html>
